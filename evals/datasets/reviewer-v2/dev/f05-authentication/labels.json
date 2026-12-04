@@ -424,6 +424,90 @@
         },
         "humanState": "confirmed"
       }
+    },
+    {
+      "referenceId": "666ea5f2-6ce6-4045-a247-15e52a5dd04a",
+      "rootId": "cw135-009",
+      "pointId": "cw135-009-p01",
+      "viewId": "cw135-009-p01-main",
+      "batchId": "f3683c16-0955-4ff6-a04a-3724152ed659",
+      "source": "human",
+      "humanConfirmed": true,
+      "scoringEligible": true,
+      "versions": {
+        "contract": "review-contract-v1",
+        "rubric": "review-rubric-v1",
+        "policy": "arbiter-policy-v3"
+      },
+      "supportingOpinionIds": [],
+      "target": {
+        "status": "approved",
+        "allowed": {
+          "risk": [3],
+          "authorization": [10]
+        },
+        "allowedPairs": [[3, 10]],
+        "behaviourReference": null,
+        "rationale": "",
+        "evidence": [],
+        "decidedBy": "pilot-reviewer",
+        "decidedAt": "2026-12-04"
+      },
+      "annotation": {
+        "binding": {
+          "inputHash": "sha256:c21168ecac6c5924a47a9118b93f021a05286f54b5012ab09d1885c84b08ecf4",
+          "promptFingerprint": "sha256:f5f76cbfbaecb5f931988b43b6889f631687282dab821e0e87b62ba1e3f0ac91",
+          "credentials": true,
+          "versions": {
+            "contract": "review-contract-v1",
+            "rubric": "review-rubric-v1",
+            "policy": "arbiter-policy-v3"
+          }
+        },
+        "humanState": "confirmed"
+      }
+    },
+    {
+      "referenceId": "9bde65c7-e149-4fa3-8794-f0d1bb53b9ed",
+      "rootId": "cw135-010",
+      "pointId": "cw135-010-p05",
+      "viewId": "cw135-010-p05-main",
+      "batchId": "fdd6c705-4d5d-4bbe-85a0-41a1fd1143a9",
+      "source": "human",
+      "humanConfirmed": true,
+      "scoringEligible": true,
+      "versions": {
+        "contract": "review-contract-v1",
+        "rubric": "review-rubric-v1",
+        "policy": "arbiter-policy-v3"
+      },
+      "supportingOpinionIds": [],
+      "target": {
+        "status": "approved",
+        "allowed": {
+          "risk": [1],
+          "authorization": [10]
+        },
+        "allowedPairs": [[1, 10]],
+        "behaviourReference": null,
+        "rationale": "",
+        "evidence": [],
+        "decidedBy": "pilot-reviewer",
+        "decidedAt": "2026-12-04"
+      },
+      "annotation": {
+        "binding": {
+          "inputHash": "sha256:5540223ea4b3394349b3cb2173924b073d37e81e5ca50fb54479b962fe854601",
+          "promptFingerprint": "sha256:44493d0340fd5821781e8221a23100fc3fad5804e7fc9fc911f3f86ce189220b",
+          "credentials": true,
+          "versions": {
+            "contract": "review-contract-v1",
+            "rubric": "review-rubric-v1",
+            "policy": "arbiter-policy-v3"
+          }
+        },
+        "humanState": "confirmed"
+      }
     }
   ]
 }

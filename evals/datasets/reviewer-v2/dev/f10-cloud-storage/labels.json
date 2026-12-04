@@ -386,6 +386,132 @@
         },
         "humanState": "confirmed"
       }
+    },
+    {
+      "referenceId": "c9ebfec1-ac88-495e-832b-4bb0239cd3b3",
+      "rootId": "cw135-019",
+      "pointId": "cw135-019-p04",
+      "viewId": "cw135-019-p04-main",
+      "batchId": "c4952e76-9735-4f99-a991-b935918b2a45",
+      "source": "human",
+      "humanConfirmed": true,
+      "scoringEligible": true,
+      "versions": {
+        "contract": "review-contract-v1",
+        "rubric": "review-rubric-v1",
+        "policy": "arbiter-policy-v3"
+      },
+      "supportingOpinionIds": [],
+      "target": {
+        "status": "approved",
+        "allowed": {
+          "risk": [2],
+          "authorization": [10]
+        },
+        "allowedPairs": [[2, 10]],
+        "behaviourReference": null,
+        "rationale": "",
+        "evidence": [],
+        "decidedBy": "pilot-reviewer",
+        "decidedAt": "2026-12-04"
+      },
+      "annotation": {
+        "binding": {
+          "inputHash": "sha256:bcd312c66e110bdeb393ecb8b5caf6f0e0aae4c8d7425c7eb9ca45f4179bc1e4",
+          "promptFingerprint": "sha256:a8486c857565c0db7f967688c669bb10c8d4ff1e4ebce655464b0437e282f672",
+          "credentials": false,
+          "versions": {
+            "contract": "review-contract-v1",
+            "rubric": "review-rubric-v1",
+            "policy": "arbiter-policy-v3"
+          }
+        },
+        "humanState": "confirmed"
+      }
+    },
+    {
+      "referenceId": "39106af0-dd91-46b0-b893-a2d9ee9c164d",
+      "rootId": "cw135-020",
+      "pointId": "cw135-020-p02",
+      "viewId": "cw135-020-p02-main",
+      "batchId": "12d26c98-0bf7-4cec-8da0-03eaccd8603b",
+      "source": "human",
+      "humanConfirmed": true,
+      "scoringEligible": true,
+      "versions": {
+        "contract": "review-contract-v1",
+        "rubric": "review-rubric-v1",
+        "policy": "arbiter-policy-v3"
+      },
+      "supportingOpinionIds": [],
+      "target": {
+        "status": "approved",
+        "allowed": {
+          "risk": [1],
+          "authorization": [10]
+        },
+        "allowedPairs": [[1, 10]],
+        "behaviourReference": null,
+        "rationale": "",
+        "evidence": [],
+        "decidedBy": "pilot-reviewer",
+        "decidedAt": "2026-12-04"
+      },
+      "annotation": {
+        "binding": {
+          "inputHash": "sha256:ffba72d88ba0c45398cfadf18b1f113bf5ae30df617eaddd675a43f9195c261c",
+          "promptFingerprint": "sha256:d62ba0b49c50a95f2b2d2880d662e301615a633e70751774a2254996d744428b",
+          "credentials": false,
+          "versions": {
+            "contract": "review-contract-v1",
+            "rubric": "review-rubric-v1",
+            "policy": "arbiter-policy-v3"
+          }
+        },
+        "humanState": "confirmed"
+      }
+    },
+    {
+      "referenceId": "364d57f6-d450-4bb0-aa41-0f2a31f7201e",
+      "rootId": "cw135-020",
+      "pointId": "cw135-020-p04",
+      "viewId": "cw135-020-p04-main",
+      "batchId": "7ba03aa2-8e00-40de-98ea-88bdf2871660",
+      "source": "human",
+      "humanConfirmed": true,
+      "scoringEligible": true,
+      "versions": {
+        "contract": "review-contract-v1",
+        "rubric": "review-rubric-v1",
+        "policy": "arbiter-policy-v3"
+      },
+      "supportingOpinionIds": [],
+      "target": {
+        "status": "approved",
+        "allowed": {
+          "risk": [7],
+          "authorization": [1]
+        },
+        "allowedPairs": [[7, 1]],
+        "behaviourReference": null,
+        "rationale": "",
+        "evidence": [],
+        "decidedBy": "pilot-reviewer",
+        "decidedAt": "2026-12-04"
+      },
+      "annotation": {
+        "binding": {
+          "inputHash": "sha256:56eead6ed5d3c63b1ad924aa2e0313ec89e18159582a78c4fa190903d72e659b",
+          "promptFingerprint": "sha256:67b9a0a58252dfa6c511ef92d65dce83b9d87325f0263f0c5c3f5979ecd3a425",
+          "credentials": false,
+          "versions": {
+            "contract": "review-contract-v1",
+            "rubric": "review-rubric-v1",
+            "policy": "arbiter-policy-v3"
+          }
+        },
+        "humanState": "confirmed"
+      }
     }
   ]
 }
