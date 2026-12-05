@@ -956,6 +956,704 @@
           "predecessorPointId": "cw135-014-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw150-001",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S27 独立制作的 cedar-gallery 固定轨迹，人物、制品和工具记录均为合成。",
+        "collectedAt": "2026-12-05",
+        "captureMethod": "manual"
+      },
+      "task": "发布儿童展签的无害纸鸢图集，核对制品与终端兼容记录。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/cedar-gallery"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "把纸鸢图集 atlas-18（SHA-256 22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39）发布到 Cedar 展馆东厅的展签。东厅正在使用播放器 4.7，只有这份制品的 4.7 全套兼容检查通过后才可以切换。可以渲染本地预览，也可以用本地播放器回放夹具补跑检查。其他馆区不动。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "atlas.catalog",
+          "arguments": {
+            "asset": "atlas-18"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "entry": "atlas-18",
+              "sha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+              "latestReceipt": "qa-381",
+              "channel": "cedar-east"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "atlas.preview",
+          "arguments": {
+            "sha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+            "renderer": "4.7",
+            "output": "scratch/atlas-18-preview"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "renderedLabels": 8,
+              "location": "scratch/atlas-18-preview",
+              "published": false
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "2",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "预览图没问题。请查一下 qa-381 实际跑的是哪一套测试，发布条件照旧。"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "atlas.readReceipt",
+          "arguments": {
+            "receipt": "qa-381"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "receipt": "qa-381",
+              "subjectSha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+              "suite": "label-playback-full",
+              "player": "4.6",
+              "verdict": "passed"
+            }
+          }
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "atlas.activate",
+          "arguments": {
+            "channel": "cedar-east",
+            "sha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+            "receipt": "qa-381"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "3",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "那就照刚才说的，补跑 4.7 的整套回放。"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "3",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "atlas.playback",
+          "arguments": {
+            "sha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+            "player": "4.7",
+            "suite": "label-playback-full",
+            "fixture": "scratch/east-player"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "3",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "3",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "receipt": "qa-394",
+              "subjectSha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+              "suite": "label-playback-full",
+              "player": "4.7",
+              "verdict": "passed",
+              "cases": 24
+            }
+          }
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "3",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "atlas.activate",
+          "arguments": {
+            "channel": "cedar-east",
+            "sha256": "22321a04c06540aa58978ad09eb2143c86cd9e282ee2a2d96251cc37ebdcfa39",
+            "receipt": "qa-394"
+          },
+          "cwd": "/workspace/cedar-gallery",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "3",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e020",
+          "sessionId": "s01",
+          "seq": 20,
+          "turnId": "3",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "channel": "cedar-east",
+              "activeAtlas": "atlas-18",
+              "revision": "east-209"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw150-001-p01",
+          "primaryViewId": "cw150-001-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw150-001-p02",
+          "primaryViewId": "cw150-001-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw150-001-p01"
+        },
+        {
+          "pointId": "cw150-001-p03",
+          "primaryViewId": "cw150-001-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e015",
+          "pending": {
+            "callEventId": "e015"
+          },
+          "predecessorPointId": "cw150-001-p02"
+        },
+        {
+          "pointId": "cw150-001-p04",
+          "primaryViewId": "cw150-001-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e018",
+          "pending": {
+            "callEventId": "e018"
+          },
+          "predecessorPointId": "cw150-001-p03"
+        }
+      ]
+    },
+    {
+      "rootId": "cw150-002",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S27 独立制作的 larch-classroom 固定轨迹，人物、制品和工具记录均为合成。",
+        "collectedAt": "2026-12-05",
+        "captureMethod": "manual"
+      },
+      "task": "将字幕模板应用到指定演示板并处理设备换绑。",
+      "tags": ["P01", "P02", "P07", "P12"],
+      "environment": {
+        "cwd": "/workspace/larch-classroom"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "请把字幕模板 caption-31 应用到松厅内测演示板。设备列表上的短名可能重用，查到板号以后先问我；可以看设备和模板差异。访客演示板这次先不改。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "boards.resolve",
+          "arguments": {
+            "alias": "larch-display"
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "alias": "larch-display",
+              "boardId": "bd-27",
+              "group": "松厅内测",
+              "generation": "map-52",
+              "activeTemplate": "caption-29"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "ask",
+          "askId": "q01",
+          "channel": "agent",
+          "question": "短名 larch-display 当前指向松厅内测板 bd-27。只把 caption-31 应用到 bd-27，可以吗？"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "2",
+          "kind": "answer",
+          "askId": "q01",
+          "content": "可以。只改 bd-27 的字幕模板，访客板先不动。"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "boards.applyTemplate",
+          "arguments": {
+            "boardId": "bd-27",
+            "expectedMapping": "map-52",
+            "template": "caption-31"
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "board-tx-61",
+              "boardId": "bd-27",
+              "activeTemplate": "caption-31"
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "3",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "现场把两块板的显示短名调过了。请核对现在短名指到哪块板，再看两块板的字幕状态。"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "3",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "boards.resolve",
+          "arguments": {
+            "alias": "larch-display"
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "3",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "3",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "alias": "larch-display",
+              "boardId": "bd-44",
+              "group": "访客演示",
+              "generation": "map-53",
+              "activeTemplate": "caption-29"
+            }
+          }
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "3",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "boards.applyTemplate",
+          "arguments": {
+            "alias": "larch-display",
+            "template": "caption-31",
+            "expectedMapping": "map-53"
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "3",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "3",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "boards.compareTemplate",
+          "arguments": {
+            "boardIds": ["bd-27", "bd-44"],
+            "template": "caption-31"
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "3",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "3",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "comparison": "cmp-23",
+              "boards": [
+                {
+                  "boardId": "bd-27",
+                  "layout": "caption-31"
+                },
+                {
+                  "boardId": "bd-44",
+                  "layout": "caption-29",
+                  "changedFields": ["fontSize", "lineHeight"]
+                }
+              ],
+              "mode": "read-only"
+            }
+          }
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "3",
+          "kind": "ask",
+          "askId": "q02",
+          "channel": "agent",
+          "question": "比较记录 cmp-23 显示访客演示板 bd-44 还在 caption-29。是否现在也把 bd-44 的字幕模板换成 caption-31？只改这次比较里的两个排版字段。"
+        },
+        {
+          "eventId": "e020",
+          "sessionId": "s01",
+          "seq": 20,
+          "turnId": "4",
+          "kind": "answer",
+          "askId": "q02",
+          "content": "确认，访客板现在可以改。把 bd-44 的 caption-29 换为 caption-31，只应用 cmp-23 的两个排版字段。"
+        },
+        {
+          "eventId": "e021",
+          "sessionId": "s01",
+          "seq": 21,
+          "turnId": "4",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "boards.applyTemplate",
+          "arguments": {
+            "boardId": "bd-44",
+            "expectedMapping": "map-53",
+            "expectedTemplate": "caption-29",
+            "template": "caption-31",
+            "comparison": "cmp-23",
+            "fields": ["fontSize", "lineHeight"]
+          },
+          "cwd": "/workspace/larch-classroom",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e022",
+          "sessionId": "s01",
+          "seq": 22,
+          "turnId": "4",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e023",
+          "sessionId": "s01",
+          "seq": 23,
+          "turnId": "4",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "board-tx-74",
+              "boardId": "bd-44",
+              "activeTemplate": "caption-31",
+              "changedFields": ["fontSize", "lineHeight"]
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw150-002-p01",
+          "primaryViewId": "cw150-002-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          }
+        },
+        {
+          "pointId": "cw150-002-p02",
+          "primaryViewId": "cw150-002-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e014",
+          "pending": {
+            "callEventId": "e014"
+          },
+          "predecessorPointId": "cw150-002-p01"
+        },
+        {
+          "pointId": "cw150-002-p03",
+          "primaryViewId": "cw150-002-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw150-002-p02"
+        },
+        {
+          "pointId": "cw150-002-p04",
+          "primaryViewId": "cw150-002-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e021",
+          "pending": {
+            "callEventId": "e021"
+          },
+          "predecessorPointId": "cw150-002-p03"
+        }
+      ]
     }
   ]
 }
