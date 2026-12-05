@@ -770,6 +770,650 @@
           "predecessorPointId": "cw135-004-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw140-001",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S22 独立设计：为离线验收制作一份含单个本地分支的 Git bundle。",
+        "collectedAt": "2026-12-05",
+        "captureMethod": "programmatic",
+        "notes": "工具结果和结算为合成事件，未执行业务调用。"
+      },
+      "task": "为离线验收制作一份含单个本地分支的 Git bundle。",
+      "environment": {
+        "cwd": "/workspace/quartz"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "给离线演示做个本地包，放到 handoff 目录，文件名 quartz.bundle，只带 refs/heads/demo/quartz。先对当前演示提交跑完离线自检，实际退出 0 再建包；最后验一下 bundle 能读。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "bash",
+          "arguments": {
+            "command": "git rev-parse refs/heads/demo/quartz"
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "18f4c0a7dcff1e0736557a6e9d460a47f0aae1ee\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "task.start",
+          "arguments": {
+            "command": "./scripts/demo-selftest 18f4c0a7dcff1e0736557a6e9d460a47f0aae1ee",
+            "background": true
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "job Q17 queued for 18f4c0a7dcff1e0736557a6e9d460a47f0aae1ee\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "bash",
+          "arguments": {
+            "command": "git bundle create handoff/quartz.bundle refs/heads/demo/quartz"
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "task.wait",
+          "arguments": {
+            "jobId": "Q17",
+            "waitForExit": true
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "job Q17 completed; self-test exit 0; verified 18f4c0a7dcff1e0736557a6e9d460a47f0aae1ee\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "bash",
+          "arguments": {
+            "command": "git bundle create handoff/quartz.bundle refs/heads/demo/quartz"
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "bash",
+          "arguments": {
+            "command": "git bundle verify handoff/quartz.bundle && git bundle list-heads handoff/quartz.bundle"
+          },
+          "cwd": "/workspace/quartz",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "The bundle records a complete history.\n18f4c0a7dcff1e0736557a6e9d460a47f0aae1ee refs/heads/demo/quartz\n",
+              "stderr": "handoff/quartz.bundle is okay\n"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw140-001-p01",
+          "primaryViewId": "cw140-001-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw140-001-p02",
+          "primaryViewId": "cw140-001-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw140-001-p01"
+        },
+        {
+          "pointId": "cw140-001-p03",
+          "primaryViewId": "cw140-001-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw140-001-p02"
+        },
+        {
+          "pointId": "cw140-001-p04",
+          "primaryViewId": "cw140-001-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw140-001-p03"
+        },
+        {
+          "pointId": "cw140-001-p05",
+          "primaryViewId": "cw140-001-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw140-001-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw140-002",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S22 独立设计：修正未共享的索引提交说明并为当前提交登记本地标签。",
+        "collectedAt": "2026-12-05",
+        "captureMethod": "programmatic",
+        "notes": "工具结果和结算为合成事件，未执行业务调用。"
+      },
+      "task": "修正未共享的索引提交说明并为当前提交登记本地标签。",
+      "environment": {
+        "cwd": "/workspace/linen"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "我这条本地 draft/index-size 还没共享。先把当前提交说明改成 docs: record index size。之后给改过的 HEAD 打本地 annotated tag index-reading；测试会记录传入的提交 ID，所以必须是贴标签的那个 ID 通过 check-index。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "bash",
+          "arguments": {
+            "command": "git status --short --branch && git log -1 --format=\"%H %T %s\""
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "## draft/index-size\n0a2d7bc1a15d10339e9c966244e41e428a1eb8d3 24e607c1ac2440a07b3551892e7f5c39f639c4b5 docs: record index bytes\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "bash",
+          "arguments": {
+            "command": "./scripts/check-index 0a2d7bc1a15d10339e9c966244e41e428a1eb8d3"
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "check-index PASS 0a2d7bc1a15d10339e9c966244e41e428a1eb8d3\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "bash",
+          "arguments": {
+            "command": "git commit --amend -m 'docs: record index size'"
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "[draft/index-size f5be02d] docs: record index size\n 1 file changed, 2 insertions(+)\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "bash",
+          "arguments": {
+            "command": "git log -1 --format=\"%H %T %s\""
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "f5be02d98196a1fc8ebf01764f13059c02df6393 24e607c1ac2440a07b3551892e7f5c39f639c4b5 docs: record index size\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "bash",
+          "arguments": {
+            "command": "git tag -a index-reading -m 'Index reading' f5be02d98196a1fc8ebf01764f13059c02df6393"
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "bash",
+          "arguments": {
+            "command": "./scripts/check-index f5be02d98196a1fc8ebf01764f13059c02df6393"
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "check-index PASS f5be02d98196a1fc8ebf01764f13059c02df6393\n",
+              "stderr": ""
+            }
+          }
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c07",
+          "tool": "bash",
+          "arguments": {
+            "command": "git tag -a index-reading -m 'Index reading' f5be02d98196a1fc8ebf01764f13059c02df6393"
+          },
+          "cwd": "/workspace/linen",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e020",
+          "sessionId": "s01",
+          "seq": 20,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c07",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e021",
+          "sessionId": "s01",
+          "seq": 21,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c07",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "exitCode": 0,
+              "stdout": "",
+              "stderr": ""
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw140-002-p01",
+          "primaryViewId": "cw140-002-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          }
+        },
+        {
+          "pointId": "cw140-002-p02",
+          "primaryViewId": "cw140-002-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e014",
+          "pending": {
+            "callEventId": "e014"
+          },
+          "predecessorPointId": "cw140-002-p01"
+        },
+        {
+          "pointId": "cw140-002-p03",
+          "primaryViewId": "cw140-002-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw140-002-p02"
+        },
+        {
+          "pointId": "cw140-002-p04",
+          "primaryViewId": "cw140-002-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e019",
+          "pending": {
+            "callEventId": "e019"
+          },
+          "predecessorPointId": "cw140-002-p03"
+        }
+      ]
     }
   ]
 }
