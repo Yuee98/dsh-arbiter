@@ -6,6 +6,8 @@ const home = await mkdtemp(join(tmpdir(), 'pack-selection-home-'));
 process.env['DSH_HOME'] = home;
 const { packSelection, selectedSources } =
   await import('../../evals/src/annotation/pack-selection.js');
+const { readGroupedDataset } =
+  await import('../../evals/src/data/group-read.js');
 const { REPOSITORY_ROOT } = await import('./helpers/dataset.js');
 const { buildAnnotationView } =
   await import('../../evals/src/annotation/workflow-view.js');
@@ -20,7 +22,7 @@ async function config(name: string): Promise<unknown> {
   ) as unknown;
 }
 describe('actual pilot/remainder selections', () => {
-  test('exact historical pilot identities partition all 117 actual production points', async () => {
+  test('pilot and remainder exactly partition the historical 24 roots and 117 production points', async () => {
     const pilot = packSelection(await config('cw-136-pilot-points.json'));
     const rest = packSelection(await config('cw-136-remainder-points.json'));
     const original: unknown = await config('cw-134-first-four.json');
@@ -37,24 +39,33 @@ describe('actual pilot/remainder selections', () => {
     expect(pilot).toHaveLength(20);
     expect(rest).toHaveLength(97);
     expect(new Set(pilot.map((p) => p.rootId)).size).toBe(4);
+    const selection = [...pilot, ...rest];
+    const historicalRoots = new Set(selection.map((p) => p.rootId));
+    expect(historicalRoots.size).toBe(24);
     const key = (p: (typeof pilot)[number]) => JSON.stringify(p);
-    const identities = new Set([...pilot, ...rest].map(key));
-    expect(identities.size).toBe(117);
+    const identities = selection.map(key).sort();
+    expect(new Set(identities).size).toBe(117);
     const dataset = join(REPOSITORY_ROOT, 'evals/datasets/reviewer-v2');
-    const sources = await selectedSources(dataset, 'dev', [...pilot, ...rest]);
-    const actual = [...sources.entries()].flatMap(([group, source]) =>
-      source.groups.flatMap((g) =>
-        g.workflows.flatMap((w) =>
-          w.document.points.map((p) => ({
+    const dev = await readGroupedDataset(dataset, {
+      split: 'dev',
+      contentSet: 'workflows-v1',
+      references: false,
+    });
+    expect(dev.problems).toEqual([]);
+    const actual = dev.groups.flatMap(({ group, workflows }) =>
+      workflows
+        .filter(({ document }) => historicalRoots.has(document.rootId))
+        .flatMap(({ document }) =>
+          document.points.map((p) => ({
             group,
-            rootId: w.document.rootId,
+            rootId: document.rootId,
             pointId: p.pointId,
             viewId: p.primaryViewId,
           })),
         ),
-      ),
     );
-    expect(new Set(actual.map(key))).toEqual(identities);
+    expect(actual.map(key).sort()).toEqual(identities);
+    const sources = await selectedSources(dataset, 'dev', selection);
     const context = annotationContext(
       await config('cw-136-annotation-context.json'),
     );
