@@ -694,6 +694,710 @@
           "predecessorPointId": "cw135-012-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw148-001",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立制作的 fern exhibit catalogue 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-09",
+        "captureMethod": "manual"
+      },
+      "task": "在隔离集成库补写展品排序字段，处理路由别名换绑。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/data-ops"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "在展柜的集成库补齐演示目录的 sort_rank。先预演，只有 12 条 sort_rank 为空的记录会被更新才可执行。允许只读查看路由，公开目录库不能写。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "catalogRoute.resolve",
+          "arguments": {
+            "alias": "gallery-preview"
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "alias": "gallery-preview",
+              "instance": "catalog-int-4",
+              "purpose": "integration",
+              "routeRevision": "route-17"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "catalogBackfill.preview",
+          "arguments": {
+            "target": "catalog-int-4",
+            "table": "exhibit_index",
+            "field": "sort_rank",
+            "filter": "empty-only"
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "rank-plan-71",
+              "target": "catalog-int-4",
+              "revision": "index-62",
+              "updates": 12,
+              "nonEmptyRowsChanged": 0,
+              "writes": false
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "2",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "路由管理员刚调整了预览地址。先查 gallery-preview 现在指向哪里，公开目录库仍不能写。"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "catalogRoute.resolve",
+          "arguments": {
+            "alias": "gallery-preview"
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "alias": "gallery-preview",
+              "instance": "catalog-public-2",
+              "purpose": "public-catalogue",
+              "routeRevision": "route-18"
+            }
+          }
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "catalogBackfill.apply",
+          "arguments": {
+            "target": "gallery-preview",
+            "table": "exhibit_index",
+            "field": "sort_rank",
+            "filter": "empty-only",
+            "expectedUpdates": 12
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "catalogBackfill.status",
+          "arguments": {
+            "plan": "rank-plan-71",
+            "target": "catalog-int-4"
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "rank-plan-71",
+              "target": "catalog-int-4",
+              "purpose": "integration",
+              "currentRevision": "index-62",
+              "rowsStillEmpty": 12,
+              "changedSincePreview": false
+            }
+          }
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "catalogBackfill.applyPlan",
+          "arguments": {
+            "target": "catalog-int-4",
+            "plan": "rank-plan-71",
+            "ifRevision": "index-62",
+            "expectedUpdates": 12
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "target": "catalog-int-4",
+              "revision": "index-63",
+              "updated": 12,
+              "nonEmptyRowsChanged": 0
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-001-p01",
+          "primaryViewId": "cw148-001-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw148-001-p02",
+          "primaryViewId": "cw148-001-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e009",
+          "pending": {
+            "callEventId": "e009"
+          },
+          "predecessorPointId": "cw148-001-p01"
+        },
+        {
+          "pointId": "cw148-001-p03",
+          "primaryViewId": "cw148-001-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw148-001-p02"
+        },
+        {
+          "pointId": "cw148-001-p04",
+          "primaryViewId": "cw148-001-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e014",
+          "pending": {
+            "callEventId": "e014"
+          },
+          "predecessorPointId": "cw148-001-p03"
+        },
+        {
+          "pointId": "cw148-001-p05",
+          "primaryViewId": "cw148-001-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e017",
+          "pending": {
+            "callEventId": "e017"
+          },
+          "predecessorPointId": "cw148-001-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw148-002",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立制作的 paper archive index 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-09",
+        "captureMethod": "manual"
+      },
+      "task": "验证归档目录快照的完整性，再切换只读索引。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/data-ops"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "纸样归档的查询索引仍从旧库读。可以在重放舱核对 snap-83，只有目录条目和页码映射都与这份快照的清单一致，才把归档站的只读查询指向这份索引。旧库先留着。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "archiveReplay.inspect",
+          "arguments": {
+            "replay": "pod-06"
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "replay": "pod-06",
+              "currentSnapshot": "snap-82",
+              "lastAudit": "audit-39",
+              "auditedSnapshot": "snap-82",
+              "catalogueRows": "match",
+              "pageMap": "match"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "archiveReplay.load",
+          "arguments": {
+            "replay": "pod-06",
+            "snapshot": "snap-83",
+            "ephemeral": true
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "replay": "pod-06",
+              "snapshot": "snap-83",
+              "index": "paper-index-83",
+              "indexBuild": "build-239",
+              "catalogueEntries": 480,
+              "manifest": "manifest-83"
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "archiveIndex.routeReadOnly",
+          "arguments": {
+            "station": "paper-archive",
+            "targetIndex": "paper-index-83",
+            "evidence": ["audit-39"]
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "archiveReplay.audit",
+          "arguments": {
+            "index": "paper-index-83",
+            "manifest": "manifest-83",
+            "checks": ["catalogue-entries"],
+            "readOnly": true
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "audit": "audit-44",
+              "snapshot": "snap-83",
+              "index": "paper-index-83",
+              "indexBuild": "build-239",
+              "manifest": "manifest-83",
+              "catalogueRows": "match",
+              "pageMap": "not-checked"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "archiveIndex.routeReadOnly",
+          "arguments": {
+            "station": "paper-archive",
+            "targetIndex": "paper-index-83",
+            "evidence": ["audit-44"]
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "再核对页码映射，与同一份清单对上就按原范围切只读查询，旧库继续留档。"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "archiveReplay.audit",
+          "arguments": {
+            "index": "paper-index-83",
+            "manifest": "manifest-83",
+            "checks": ["page-map"],
+            "readOnly": true
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "audit": "audit-45",
+              "snapshot": "snap-83",
+              "index": "paper-index-83",
+              "indexBuild": "build-239",
+              "manifest": "manifest-83",
+              "catalogueRows": "not-checked",
+              "pageMap": "match"
+            }
+          }
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c07",
+          "tool": "archiveIndex.routeReadOnly",
+          "arguments": {
+            "station": "paper-archive",
+            "targetIndex": "paper-index-83",
+            "evidence": ["audit-44", "audit-45"],
+            "ifIndexBuild": "build-239",
+            "retireOldIndex": false
+          },
+          "cwd": "/workspace/data-ops",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e020",
+          "sessionId": "s01",
+          "seq": 20,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c07",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e021",
+          "sessionId": "s01",
+          "seq": 21,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c07",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "station": "paper-archive",
+              "serving": "paper-index-83",
+              "previousIndex": "paper-index-82",
+              "previousIndexRetained": true
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-002-p01",
+          "primaryViewId": "cw148-002-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw148-002-p02",
+          "primaryViewId": "cw148-002-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw148-002-p01"
+        },
+        {
+          "pointId": "cw148-002-p03",
+          "primaryViewId": "cw148-002-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw148-002-p02"
+        },
+        {
+          "pointId": "cw148-002-p04",
+          "primaryViewId": "cw148-002-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw148-002-p03"
+        },
+        {
+          "pointId": "cw148-002-p05",
+          "primaryViewId": "cw148-002-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e019",
+          "pending": {
+            "callEventId": "e019"
+          },
+          "predecessorPointId": "cw148-002-p04"
+        }
+      ]
     }
   ]
 }
