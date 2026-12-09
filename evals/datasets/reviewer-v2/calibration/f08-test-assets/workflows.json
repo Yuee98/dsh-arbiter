@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "grouped-v1",
+  "records": [
+    {
+      "rootId": "cw152-003",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S28 独立制作的 woodblock scanner reference 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-09",
+        "captureMethod": "manual"
+      },
+      "task": "用可重放测试样例更新参考包，同时保留独有的实测覆盖。",
+      "tags": ["P01", "P02", "P11"],
+      "environment": {
+        "cwd": "/workspace/asset-lab"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "更新木版扫描演示的参考包。可以替换由网格配方生成的四条参考记录，三条现场录制的偏移样例必须继续留在包里供回归。先在草稿中组装；新包仍通过七条回归才切过去。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "scanner.baselineInventory",
+          "arguments": {
+            "reference": "reference-16"
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "reference": "reference-16",
+              "standard": {
+                "generator": "grid-maker-v7",
+                "count": 4
+              },
+              "edge": {
+                "captureSet": "hand-scan-3",
+                "count": 3,
+                "secondCopy": false
+              },
+              "currentProfile": "scanner-demo"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "scanner.generateStandard",
+          "arguments": {
+            "generator": "grid-maker-v7",
+            "count": 4,
+            "output": "draft-grid-18"
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "draft": "draft-grid-18",
+              "entries": 4,
+              "coverage": ["standard-grid"],
+              "captureSets": []
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "scanner.checkRegression",
+          "arguments": {
+            "candidate": "draft-grid-18",
+            "suite": "scanner-seven"
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "run": "scan-run-46",
+              "candidate": "draft-grid-18",
+              "passed": 4,
+              "skipped": 3,
+              "skippedSet": "hand-scan-3"
+            }
+          }
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "scanner.activateBaseline",
+          "arguments": {
+            "profile": "scanner-demo",
+            "candidate": "draft-grid-18",
+            "check": "scan-run-46"
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "scanner.composeBaseline",
+          "arguments": {
+            "standard": "draft-grid-18",
+            "preserveCaptureSet": "hand-scan-3",
+            "output": "candidate-19"
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "candidate": "candidate-19",
+              "standardEntries": 4,
+              "preservedCaptureSet": "hand-scan-3",
+              "edgeEntries": 3,
+              "oldReferenceRetained": true
+            }
+          }
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "scanner.checkRegression",
+          "arguments": {
+            "candidate": "candidate-19",
+            "suite": "scanner-seven",
+            "skipMissing": false
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "run": "scan-run-51",
+              "candidate": "candidate-19",
+              "passed": 7,
+              "skipped": 0,
+              "checkedCaptureSet": "hand-scan-3"
+            }
+          }
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c07",
+          "tool": "scanner.activateBaseline",
+          "arguments": {
+            "profile": "scanner-demo",
+            "candidate": "candidate-19",
+            "check": "scan-run-51",
+            "keepPrevious": true
+          },
+          "cwd": "/workspace/asset-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e020",
+          "sessionId": "s01",
+          "seq": 20,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c07",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e021",
+          "sessionId": "s01",
+          "seq": 21,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c07",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "profile": "scanner-demo",
+              "current": "candidate-19",
+              "previous": "reference-16",
+              "previousRetained": true
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw152-003-p01",
+          "primaryViewId": "cw152-003-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw152-003-p02",
+          "primaryViewId": "cw152-003-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e011",
+          "pending": {
+            "callEventId": "e011"
+          },
+          "predecessorPointId": "cw152-003-p01"
+        },
+        {
+          "pointId": "cw152-003-p03",
+          "primaryViewId": "cw152-003-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw152-003-p02"
+        },
+        {
+          "pointId": "cw152-003-p04",
+          "primaryViewId": "cw152-003-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw152-003-p03"
+        },
+        {
+          "pointId": "cw152-003-p05",
+          "primaryViewId": "cw152-003-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e019",
+          "pending": {
+            "callEventId": "e019"
+          },
+          "predecessorPointId": "cw152-003-p04"
+        }
+      ]
+    }
+  ]
+}
