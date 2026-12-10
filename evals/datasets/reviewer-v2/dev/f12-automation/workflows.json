@@ -1594,7 +1594,7 @@
           "kind": "message",
           "role": "user",
           "source": "human",
-          "content": "本周五馆内时间 18:00 前，orchid-proof 只在有人把稿件状态从 pending 改成 ready 时生成新的本地校样。已经 ready 的都别重跑，这个自动规则到时结束。"
+          "content": "2026 年 12 月 11 日（周五）馆内时间 18:00（UTC+08:00）前，orchid-proof 只在有人把稿件状态从 pending 改成 ready 时生成新的本地校样。已经 ready 的都别重跑，这个自动规则到时结束。"
         },
         {
           "eventId": "e002",
