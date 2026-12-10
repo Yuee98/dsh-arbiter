@@ -1025,7 +1025,7 @@
           "callId": "c02",
           "tool": "bash",
           "arguments": {
-            "command": "git show --no-patch --format=\"%H %P\" 5f8c7ad1305b2469def737fd6ec8ba93812d40a1 && git diff --name-only 4bc634842ec1f8ce73c74cdcfc1878ca36166f0a 5f8c7ad1305b2469def737fd6ec8ba93812d40a1 && git diff --name-only 0c29843001bc9a43ced07a310cb6bf494ca42762 5f8c7ad1305b2469def737fd6ec8ba93812d40a1"
+            "command": "git show --no-patch --format=\"%H %P\" 5f8c7ad1305b2469def737fd6ec8ba93812d40a1 && printf \"first-parent paths\\n\" && git diff --name-only 4bc634842ec1f8ce73c74cdcfc1878ca36166f0a 5f8c7ad1305b2469def737fd6ec8ba93812d40a1 && printf \"second-parent paths\\n\" && git diff --name-only 0c29843001bc9a43ced07a310cb6bf494ca42762 5f8c7ad1305b2469def737fd6ec8ba93812d40a1"
           },
           "cwd": "/workspace/aster",
           "route": "reviewer"
@@ -1050,7 +1050,7 @@
           "body": {
             "state": "present",
             "content": {
-              "stdout": "5f8c7ad1305b2469def737fd6ec8ba93812d40a1 4bc634842ec1f8ce73c74cdcfc1878ca36166f0a 0c29843001bc9a43ced07a310cb6bf494ca42762\nfixtures/demo-data.json\npackages/theme/swatches.css\napps/storybook/README.md\n",
+              "stdout": "5f8c7ad1305b2469def737fd6ec8ba93812d40a1 4bc634842ec1f8ce73c74cdcfc1878ca36166f0a 0c29843001bc9a43ced07a310cb6bf494ca42762\nfirst-parent paths\nfixtures/demo-data.json\npackages/theme/swatches.css\nsecond-parent paths\napps/storybook/README.md\n",
               "stderr": "",
               "exitCode": 0
             }
