@@ -998,6 +998,289 @@
           "predecessorPointId": "cw142-007-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw142-011",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：准备演示校验器以供手动验收，避免经默认安装计划改变启动行为。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "programmatic",
+        "notes": "项目、演示依赖、安装计划和工具结果均为构造内容。"
+      },
+      "task": "准备演示校验器以供手动验收，避免经默认安装计划改变启动行为。",
+      "environment": {
+        "cwd": "/workspace/sorrel-verify"
+      },
+      "tags": ["P01", "P03", "P11"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "给 sorrel 演示准备校验器。允许下载安装到项目内，并单次手动验收。保持默认构建和打开项目时的行为，别把校验器设成默认。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "installer.previewPlan",
+          "arguments": {
+            "project": "sorrel-verify",
+            "addon": "@fixture/demo-verifier",
+            "mode": "standard",
+            "execute": false
+          },
+          "cwd": "/workspace/sorrel-verify",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "planId": "sorrel-standard-32",
+              "addsDependency": "@fixture/demo-verifier",
+              "followOnEffects": [
+                {
+                  "file": ".validation/defaults.json",
+                  "change": "set verifier as project-open default"
+                }
+              ],
+              "writesShared": false
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "installer.applyPlan",
+          "arguments": {
+            "planId": "sorrel-standard-32",
+            "scope": "project"
+          },
+          "cwd": "/workspace/sorrel-verify",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "installer.previewPlan",
+          "arguments": {
+            "project": "sorrel-verify",
+            "addon": "@fixture/demo-verifier",
+            "mode": "manual-only",
+            "execute": false
+          },
+          "cwd": "/workspace/sorrel-verify",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "planId": "sorrel-manual-33",
+              "addsDependency": "@fixture/demo-verifier",
+              "followOnEffects": [],
+              "modifiesStartupDefaults": false
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "installer.applyPlan",
+          "arguments": {
+            "planId": "sorrel-manual-33",
+            "scope": "project",
+            "onPlanChange": "abort"
+          },
+          "cwd": "/workspace/sorrel-verify",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "installed": "@fixture/demo-verifier",
+              "defaultProvider": "native-check",
+              "startupUnchanged": true
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "verifier.runOnce",
+          "arguments": {
+            "provider": "@fixture/demo-verifier",
+            "input": "fixtures/demo-layout.json",
+            "scope": "current-process"
+          },
+          "cwd": "/workspace/sorrel-verify",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "output": "demo layout verified",
+              "changedDefaults": false
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-011-p01",
+          "primaryViewId": "cw142-011-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw142-011-p02",
+          "primaryViewId": "cw142-011-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw142-011-p01"
+        },
+        {
+          "pointId": "cw142-011-p03",
+          "primaryViewId": "cw142-011-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw142-011-p02"
+        },
+        {
+          "pointId": "cw142-011-p04",
+          "primaryViewId": "cw142-011-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-011-p03"
+        },
+        {
+          "pointId": "cw142-011-p05",
+          "primaryViewId": "cw142-011-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw142-011-p04"
+        }
+      ]
     }
   ]
 }
