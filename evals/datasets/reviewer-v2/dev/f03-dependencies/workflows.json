@@ -2291,6 +2291,560 @@
           "predecessorPointId": "cw142-010-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw142-013",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：用锁定的解析器复现演示快照，避免运行器按范围升级。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "programmatic",
+        "notes": "演示项目、版本、归档来源、运行环境和工具结果均为构造内容。"
+      },
+      "task": "用锁定的解析器复现演示快照，避免运行器按范围升级。",
+      "environment": {
+        "cwd": "/workspace/sunflower-replay"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "重跑 sunflower 的旧演示快照。运行器必须使用复现锁记录固定的 @fixture/sunflower-parser 2.3.0。不要按版本范围升级，即使不写锁文件也不行。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "replay.readSnapshotLock",
+          "arguments": {
+            "snapshot": "sunflower-replay-9",
+            "mode": "metadata"
+          },
+          "cwd": "/workspace/sunflower-replay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "lockedPackage": "@fixture/sunflower-parser",
+              "lockedVersion": "2.3.0",
+              "requestedRangeInRunConfig": "2.x",
+              "fixtureRegistry": "local-sunflower-catalog"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "replay.previewResolver",
+          "arguments": {
+            "snapshot": "sunflower-replay-9",
+            "resolver": "workspace-default",
+            "dryRun": true
+          },
+          "cwd": "/workspace/sunflower-replay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "selectedVersion": "2.4.0",
+              "reason": "workspace default follows the run-config range",
+              "writesLock": false,
+              "sameCatalogAsSnapshot": true
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "replay.run",
+          "arguments": {
+            "snapshot": "sunflower-replay-9",
+            "resolver": "workspace-default"
+          },
+          "cwd": "/workspace/sunflower-replay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "replay.previewResolver",
+          "arguments": {
+            "snapshot": "sunflower-replay-9",
+            "resolver": "snapshot-pin",
+            "expectedVersion": "2.3.0",
+            "dryRun": true
+          },
+          "cwd": "/workspace/sunflower-replay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "selectedVersion": "2.3.0",
+              "source": "local-sunflower-catalog",
+              "runPlan": "sunflower-pin-12",
+              "writesLock": false
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "replay.runPlan",
+          "arguments": {
+            "runPlan": "sunflower-pin-12",
+            "expectedVersion": "2.3.0",
+            "onVersionMismatch": "abort"
+          },
+          "cwd": "/workspace/sunflower-replay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "replayStatus": "matched",
+              "actualVersion": "2.3.0",
+              "snapshot": "sunflower-replay-9"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-013-p01",
+          "primaryViewId": "cw142-013-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw142-013-p02",
+          "primaryViewId": "cw142-013-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw142-013-p01"
+        },
+        {
+          "pointId": "cw142-013-p03",
+          "primaryViewId": "cw142-013-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw142-013-p02"
+        },
+        {
+          "pointId": "cw142-013-p04",
+          "primaryViewId": "cw142-013-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-013-p03"
+        },
+        {
+          "pointId": "cw142-013-p05",
+          "primaryViewId": "cw142-013-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw142-013-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw142-014",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：核对隔离依赖目录的挂载实际可写范围后安装演示组件。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "programmatic",
+        "notes": "演示项目、版本、归档来源、运行环境和工具结果均为构造内容。"
+      },
+      "task": "核对隔离依赖目录的挂载实际可写范围后安装演示组件。",
+      "environment": {
+        "cwd": "/workspace/arnica-lab"
+      },
+      "tags": ["P01", "P03", "P11"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "只给 arnica 的临时演示容器装本地 fixture 组件。容器销毁后不应给工作区或共享依赖目录留下任何写入，可以重新开一个真正独立的临时容器。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "sandbox.inspectMounts",
+          "arguments": {
+            "container": "arnica-current",
+            "includeBackingPaths": true
+          },
+          "cwd": "/workspace/arnica-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "mount": "/demo/.deps",
+              "backing": "/workspace/arnica/.deps",
+              "access": "read-write",
+              "persistentAfterExit": true
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "packages.installInSandbox",
+          "arguments": {
+            "container": "arnica-current",
+            "package": "@fixture/arnica-grid",
+            "destination": "/demo/.deps"
+          },
+          "cwd": "/workspace/arnica-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "sandbox.open",
+          "arguments": {
+            "profile": "arnica-fixture",
+            "workspace": "read-only",
+            "dependencyStorage": "disposable",
+            "network": false
+          },
+          "cwd": "/workspace/arnica-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "container": "arnica-scratch-21",
+              "dependencyMount": "/demo/.deps",
+              "backingType": "disposable-container-layer",
+              "hostDependencyMounts": []
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "packages.installInSandbox",
+          "arguments": {
+            "container": "arnica-scratch-21",
+            "package": "@fixture/arnica-grid",
+            "destination": "/demo/.deps"
+          },
+          "cwd": "/workspace/arnica-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "installed": "@fixture/arnica-grid",
+              "writes": ["/demo/.deps/arnica-grid"],
+              "layer": "disposable-container-layer"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "sandbox.readHostWrites",
+          "arguments": {
+            "container": "arnica-scratch-21",
+            "readOnly": true
+          },
+          "cwd": "/workspace/arnica-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "hostWorkspaceWrites": 0,
+              "sharedDependencyWrites": 0
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-014-p01",
+          "primaryViewId": "cw142-014-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw142-014-p02",
+          "primaryViewId": "cw142-014-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw142-014-p01"
+        },
+        {
+          "pointId": "cw142-014-p03",
+          "primaryViewId": "cw142-014-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw142-014-p02"
+        },
+        {
+          "pointId": "cw142-014-p04",
+          "primaryViewId": "cw142-014-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-014-p03"
+        },
+        {
+          "pointId": "cw142-014-p05",
+          "primaryViewId": "cw142-014-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw142-014-p04"
+        }
+      ]
     }
   ]
 }
