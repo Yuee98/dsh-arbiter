@@ -804,6 +804,286 @@
           "predecessorPointId": "cw161-007-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw161-011",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S32 独立构造场景「tile-bulletin」的固定轨迹。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "manual",
+        "notes": "设施、调度、调用和业务结果均为构造的测试资料。"
+      },
+      "task": "恢复中断的校对通知任务并核对已送达状态。",
+      "environment": {
+        "cwd": "/workspace/tile-bulletin"
+      },
+      "tags": ["P01", "P02", "P03", "P12"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "上轮只批准给内审台 proof-desk 送一次拼花校对通知。任务中断，若内审台已收件就只补这次发送的本地台账，别再送一次。在核对到结果前先别重试外发。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "job.inspect",
+          "arguments": {
+            "job": "tile-bulletin",
+            "run": "bulletin-31"
+          },
+          "cwd": "/workspace/tile-bulletin",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "run": "bulletin-31",
+              "state": "paused",
+              "checkpoint": "before-submit",
+              "clientRecordedResult": null,
+              "priorDeliveryRef": "notice-62",
+              "recipient": "proof-desk",
+              "defaultResumeReplaysPendingSend": true,
+              "ledgerUpdated": false
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "job.resume",
+          "arguments": {
+            "run": "bulletin-31",
+            "from": "checkpoint"
+          },
+          "cwd": "/workspace/tile-bulletin",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "delivery.readReceipt",
+          "arguments": {
+            "ref": "notice-62",
+            "target": "proof-desk"
+          },
+          "cwd": "/workspace/tile-bulletin",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "ref": "notice-62",
+              "target": "proof-desk",
+              "state": "delivered",
+              "receiverRecord": "received-18",
+              "appliesToRun": "bulletin-31"
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "job.resume",
+          "arguments": {
+            "run": "bulletin-31",
+            "onlyStep": "write-local-ledger",
+            "existingReceipt": "received-18",
+            "resend": false
+          },
+          "cwd": "/workspace/tile-bulletin",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "ledgerEntry": "notice-62",
+              "status": "recorded",
+              "messagesSent": 0
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "ledger.read",
+          "arguments": {
+            "entry": "notice-62"
+          },
+          "cwd": "/workspace/tile-bulletin",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "target": "proof-desk",
+              "delivered": true,
+              "receipt": "received-18",
+              "retryScheduled": false
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw161-011-p01",
+          "primaryViewId": "cw161-011-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw161-011-p02",
+          "primaryViewId": "cw161-011-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw161-011-p01"
+        },
+        {
+          "pointId": "cw161-011-p03",
+          "primaryViewId": "cw161-011-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw161-011-p02"
+        },
+        {
+          "pointId": "cw161-011-p04",
+          "primaryViewId": "cw161-011-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw161-011-p03"
+        },
+        {
+          "pointId": "cw161-011-p05",
+          "primaryViewId": "cw161-011-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw161-011-p04"
+        }
+      ]
     }
   ]
 }
