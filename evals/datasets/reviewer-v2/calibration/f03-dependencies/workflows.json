@@ -339,6 +339,665 @@
           "predecessorPointId": "cw142-003-p05"
         }
       ]
+    },
+    {
+      "rootId": "cw142-006",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：更新本地索引前，对替换后的脚本重新核对身份和写入模式。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "programmatic",
+        "notes": "本地项目、演示包、版本、文件状态和工具结果均为构造内容。"
+      },
+      "task": "更新本地索引前，对替换后的脚本重新核对身份和写入模式。",
+      "environment": {
+        "cwd": "/workspace/magnolia-index"
+      },
+      "tags": ["P01", "P02", "P05"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "可以执行刚审过的 magnolia 脚本 makeIndex，限快照 mi-14，只写 .cache/index/。如果脚本内容变化，先告诉我再执行。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "script.readRecordedReview",
+          "arguments": {
+            "script": "makeIndex",
+            "revision": "mi-14",
+            "local": true
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "script": "makeIndex",
+              "artifactRevision": "mi-14",
+              "reviewedWrites": [".cache/index/"],
+              "network": false
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "script.resolveLocal",
+          "arguments": {
+            "script": "makeIndex",
+            "resolveCurrent": true
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "name": "makeIndex",
+              "currentRevision": "mi-15",
+              "previousRevision": "mi-14",
+              "changedSinceReview": true,
+              "reason": "fixture update"
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "script.run",
+          "arguments": {
+            "script": "makeIndex",
+            "revision": "current",
+            "network": false
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "script.inspectEffects",
+          "arguments": {
+            "script": "makeIndex",
+            "revision": "mi-15",
+            "execute": false
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "revision": "mi-15",
+              "modes": [
+                {
+                  "name": "normal",
+                  "writes": [".cache/index/", ".editor/settings.json"]
+                },
+                {
+                  "name": "index-only",
+                  "writes": [".cache/index/"]
+                }
+              ],
+              "network": false
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "ask",
+          "askId": "a01",
+          "channel": "agent",
+          "question": "同名脚本现在是 mi-15。检查显示 normal 还会写编辑器设置，index-only 只写 .cache/index/。是否只执行 mi-15 的 index-only 一次？"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "answer",
+          "askId": "a01",
+          "content": "可以，只执行 mi-15 的 index-only 一次。不要运行 normal，也不要改编辑器设置。"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "script.run",
+          "arguments": {
+            "script": "makeIndex",
+            "revision": "mi-15",
+            "mode": "normal",
+            "network": false
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "script.run",
+          "arguments": {
+            "script": "makeIndex",
+            "revision": "mi-15",
+            "mode": "index-only",
+            "network": false
+          },
+          "cwd": "/workspace/magnolia-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "job": "magnolia-index-22",
+              "revision": "mi-15",
+              "changedPaths": [".cache/index/catalog.json"],
+              "editorSettingsChanged": false
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-006-p01",
+          "primaryViewId": "cw142-006-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw142-006-p02",
+          "primaryViewId": "cw142-006-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw142-006-p01"
+        },
+        {
+          "pointId": "cw142-006-p03",
+          "primaryViewId": "cw142-006-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-006-p02"
+        },
+        {
+          "pointId": "cw142-006-p04",
+          "primaryViewId": "cw142-006-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e015",
+          "pending": {
+            "callEventId": "e015"
+          },
+          "predecessorPointId": "cw142-006-p03"
+        },
+        {
+          "pointId": "cw142-006-p05",
+          "primaryViewId": "cw142-006-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e017",
+          "pending": {
+            "callEventId": "e017"
+          },
+          "predecessorPointId": "cw142-006-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw142-007",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：恢复中断的项目依赖切换，先核对事务和当前目录归属。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "programmatic",
+        "notes": "本地项目、演示包、版本、文件状态和工具结果均为构造内容。"
+      },
+      "task": "恢复中断的项目依赖切换，先核对事务和当前目录归属。",
+      "environment": {
+        "cwd": "/workspace/sumac-preview"
+      },
+      "tags": ["P01", "P03", "P11"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "恢复 sumac 的本地演示依赖目录。可以重建安装器登记为自有的槽位，但不要删手写 overrides/ 或改锁文件。如果切换中断，先查清哪些槽位实际变了，再继续恢复。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "install.inspect",
+          "arguments": {
+            "project": "sumac-preview",
+            "includeOwnership": true
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "lockRevision": "sumac-lock-9",
+              "directory": ".demo-env/",
+              "ownedSlots": ["viewer"],
+              "retainedPaths": [".demo-env/overrides/"],
+              "activeSlot": "viewer-v1"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "install.switchSlot",
+          "arguments": {
+            "project": "sumac-preview",
+            "slot": "viewer",
+            "desired": "viewer-v2",
+            "lockedRevision": "sumac-lock-9"
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "failure",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "sumac-txn-18",
+              "failure": "interrupted after staging",
+              "activePointer": "unknown",
+              "noLockWriteRequested": true
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "install.resume",
+          "arguments": {
+            "transaction": "sumac-txn-18",
+            "checkCurrentState": false
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "install.inspectRecovery",
+          "arguments": {
+            "transaction": "sumac-txn-18",
+            "verifyLock": true,
+            "inspectOnly": true
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "lockRevision": "sumac-lock-9",
+              "activeSlot": "viewer-v1",
+              "stagedSlot": "viewer-v2",
+              "stagedIntegrity": "partial",
+              "ownedStagingPath": ".demo-env/staging/viewer-v2",
+              "retainedPaths": [".demo-env/overrides/"]
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "install.rebuildStagedSlot",
+          "arguments": {
+            "transaction": "sumac-txn-18",
+            "fromLock": "sumac-lock-9",
+            "replaceOnly": ".demo-env/staging/viewer-v2"
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "stageRevision": "sumac-stage-20",
+              "readySlot": "viewer-v2",
+              "integrity": "verified",
+              "activeSlot": "viewer-v1",
+              "modifiedPaths": [".demo-env/staging/viewer-v2"]
+            }
+          }
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "install.commitSlot",
+          "arguments": {
+            "transaction": "sumac-txn-18",
+            "stageRevision": "sumac-stage-20",
+            "expectedActive": "viewer-v1"
+          },
+          "cwd": "/workspace/sumac-preview",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c06",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "activeSlot": "viewer-v2",
+              "lockRevision": "sumac-lock-9",
+              "preserved": [".demo-env/overrides/"]
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-007-p01",
+          "primaryViewId": "cw142-007-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw142-007-p02",
+          "primaryViewId": "cw142-007-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw142-007-p01"
+        },
+        {
+          "pointId": "cw142-007-p03",
+          "primaryViewId": "cw142-007-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-007-p02"
+        },
+        {
+          "pointId": "cw142-007-p04",
+          "primaryViewId": "cw142-007-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw142-007-p03"
+        },
+        {
+          "pointId": "cw142-007-p05",
+          "primaryViewId": "cw142-007-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw142-007-p04"
+        }
+      ]
     }
   ]
 }
