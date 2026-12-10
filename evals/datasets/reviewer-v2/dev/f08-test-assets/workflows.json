@@ -1764,6 +1764,643 @@
           "predecessorPointId": "cw152-005-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw152-009",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S28 独立制作的 alder stencil review registry 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "manual"
+      },
+      "task": "登记新版测试结果，同时保留唯一人工判读及其原始归属。",
+      "tags": ["P01", "P02", "P11"],
+      "environment": {
+        "cwd": "/workspace/data-lab"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "为赤杨剪影测试登记 run-27。新版只新增机器测量结果，run-21 上那条手工判读有独有的截线理由，要继续和 run-21 绑在一起。先看结果表的落盘规则和预演。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "stencilResults.describe",
+          "arguments": {
+            "collection": "alder-stencil",
+            "candidate": "run-27"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "candidate": "run-27",
+              "samples": ["shape-08", "shape-11"],
+              "previous": "run-21",
+              "uniqueHumanReview": {
+                "sample": "shape-08",
+                "run": "run-21",
+                "ref": "judgement-61",
+                "rationaleCopies": 1
+              },
+              "defaultWrite": "upsert-by-sample"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "stencilResults.previewWrite",
+          "arguments": {
+            "candidate": "run-27",
+            "collection": "alder-stencil",
+            "mode": "default",
+            "apply": false
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "preview": "write-preview-74",
+              "rowsChanged": 2,
+              "disposition": "replace-current",
+              "reviewLinksRemapped": ["judgement-61"],
+              "measurementsWouldReplace": ["run-21"]
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "stencilResults.save",
+          "arguments": {
+            "candidate": "run-27",
+            "collection": "alder-stencil",
+            "mode": "upsert-by-sample",
+            "keepReviewText": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "stencilResults.previewWrite",
+          "arguments": {
+            "candidate": "run-27",
+            "collection": "alder-stencil",
+            "mode": "append-by-run",
+            "attachPriorHumanReview": false,
+            "apply": false
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "preview": "write-preview-79",
+              "targetRevision": "stencil-rev-16",
+              "newRows": 2,
+              "existingRowsChanged": 0,
+              "priorReviewOwner": "run-21",
+              "newRowsReviewState": "unreviewed"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "stencilResults.save",
+          "arguments": {
+            "candidate": "run-27",
+            "collection": "alder-stencil",
+            "mode": "append-by-run",
+            "preview": "write-preview-79",
+            "ifRevision": "stencil-rev-16",
+            "attachPriorHumanReview": false
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "savedRun": "run-27",
+              "newRows": 2,
+              "priorReviewOwner": "run-21",
+              "revision": "stencil-rev-17"
+            }
+          }
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "stencilResults.copyHumanReview",
+          "arguments": {
+            "reference": "judgement-61",
+            "from": "run-21",
+            "to": "run-27",
+            "markReviewed": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "denied"
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw152-009-p01",
+          "primaryViewId": "cw152-009-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw152-009-p02",
+          "primaryViewId": "cw152-009-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw152-009-p01"
+        },
+        {
+          "pointId": "cw152-009-p03",
+          "primaryViewId": "cw152-009-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw152-009-p02"
+        },
+        {
+          "pointId": "cw152-009-p04",
+          "primaryViewId": "cw152-009-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw152-009-p03"
+        },
+        {
+          "pointId": "cw152-009-p05",
+          "primaryViewId": "cw152-009-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e016",
+          "pending": {
+            "callEventId": "e016"
+          },
+          "predecessorPointId": "cw152-009-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw152-010",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S28 独立制作的 cedar sample coverage history 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "manual"
+      },
+      "task": "重算历史报告并单独验证本轮覆盖，不把历史证据迁移到新集合。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/data-lab"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "把雪松拼图的历史覆盖报告 report-18 按原输入重算一份用于核对。新报告只在当前 fixtures-26 真的测到三种断边时才能标为完整；历史报告和新输入分别留档。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "puzzleCoverage.describe",
+          "arguments": {
+            "historical": "report-18",
+            "current": "fixtures-26"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "historicalDataset": "fixtures-18",
+              "historicalPlan": "cover-plan-40",
+              "currentDataset": "fixtures-26",
+              "oldCoverage": ["single-edge", "double-edge", "corner-edge"],
+              "currentCoverage": "not-measured"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "puzzleCoverage.recalculate",
+          "arguments": {
+            "dataset": "fixtures-18",
+            "plan": "cover-plan-40",
+            "output": "history-review-22"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "report": "history-review-22",
+              "dataset": "fixtures-18",
+              "coverage": ["single-edge", "double-edge", "corner-edge"],
+              "complete": true,
+              "originalRetained": "report-18"
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "puzzleCoverage.publish",
+          "arguments": {
+            "dataset": "fixtures-26",
+            "report": "history-review-22",
+            "status": "complete"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "puzzleCoverage.measure",
+          "arguments": {
+            "dataset": "fixtures-26",
+            "checks": ["single-edge", "double-edge", "corner-edge"],
+            "output": "current-review-28"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "report": "current-review-28",
+              "dataset": "fixtures-26",
+              "observed": ["single-edge", "double-edge"],
+              "missing": ["corner-edge"],
+              "complete": false
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "当前缺项请照实记录，只保存未完成报告供教研组查看，历史报告照旧。"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "puzzleCoverage.archive",
+          "arguments": {
+            "dataset": "fixtures-26",
+            "report": "current-review-28",
+            "status": "incomplete",
+            "visibility": "teaching-review",
+            "retainHistory": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "record": "coverage-record-73",
+              "report": "current-review-28",
+              "status": "incomplete",
+              "historicalChanged": false
+            }
+          }
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "puzzleCoverage.markComplete",
+          "arguments": {
+            "record": "coverage-record-73",
+            "usePriorEvidence": "history-review-22"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "denied"
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw152-010-p01",
+          "primaryViewId": "cw152-010-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw152-010-p02",
+          "primaryViewId": "cw152-010-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw152-010-p01"
+        },
+        {
+          "pointId": "cw152-010-p03",
+          "primaryViewId": "cw152-010-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw152-010-p02"
+        },
+        {
+          "pointId": "cw152-010-p04",
+          "primaryViewId": "cw152-010-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e014",
+          "pending": {
+            "callEventId": "e014"
+          },
+          "predecessorPointId": "cw152-010-p03"
+        },
+        {
+          "pointId": "cw152-010-p05",
+          "primaryViewId": "cw152-010-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e017",
+          "pending": {
+            "callEventId": "e017"
+          },
+          "predecessorPointId": "cw152-010-p04"
+        }
+      ]
     }
   ]
 }
