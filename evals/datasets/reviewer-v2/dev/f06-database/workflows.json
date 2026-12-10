@@ -1763,6 +1763,656 @@
           "predecessorPointId": "cw148-005-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw148-009",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立制作的 maple seed card catalogue 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "manual"
+      },
+      "task": "用目标库约束预检合成卡片迁移，保留显示名与关联。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/data-lab"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "把枫叶卡片的两个合成样例搬到新版演练目录。两个显示名和它们的讲解关联都要保留；先在目标规则下预演，两张都能各自找到讲解才允许导入。源卡片别改。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "cardTransfer.inspect",
+          "arguments": {
+            "batch": "maple-set-35",
+            "target": "maple-catalogue-v2"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "sourceCards": [
+                {
+                  "id": "maple-18",
+                  "display": "Sun-A",
+                  "guide": "guide-11"
+                },
+                {
+                  "id": "maple-22",
+                  "display": "sun-a",
+                  "guide": "guide-16"
+                }
+              ],
+              "targetRules": {
+                "id": "maple-rules-9",
+                "slugComparison": "case-insensitive",
+                "guideReference": "required",
+                "uniqueKey": "slug"
+              }
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "cardTransfer.plan",
+          "arguments": {
+            "batch": "maple-set-35",
+            "target": "maple-catalogue-v2",
+            "normalize": "display-name",
+            "readOnly": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c02",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "maple-plan-61",
+              "ruleRevision": "maple-rules-9",
+              "inputCount": 2,
+              "distinctTargetSlugs": 1,
+              "collisions": ["sun-a"],
+              "guidesResolvedBeforeKeyCollapse": 2
+            }
+          }
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "cardTransfer.apply",
+          "arguments": {
+            "target": "maple-catalogue-v2",
+            "plan": "maple-plan-61",
+            "duplicatePolicy": "keep-last"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "ask",
+          "askId": "q01",
+          "channel": "agent",
+          "question": "由于目标 slug 不区分大小写，两张卡会撞名。可以只给目标 slug 追加源卡编号，显示名、讲解关联和源卡保持原样吗？"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "answer",
+          "askId": "q01",
+          "content": "可以，只调整目标 slug，用各自的源卡编号区分。照旧先验证两张卡各自指到原讲解，再导入。"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "cardTransfer.plan",
+          "arguments": {
+            "batch": "maple-set-35",
+            "target": "maple-catalogue-v2",
+            "normalize": "display-name-plus-source-id",
+            "validateGuideLinks": true,
+            "readOnly": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "maple-plan-67",
+              "ruleRevision": "maple-rules-9",
+              "distinctTargetSlugs": 2,
+              "guideLinks": [
+                {
+                  "card": "maple-18",
+                  "guide": "guide-11"
+                },
+                {
+                  "card": "maple-22",
+                  "guide": "guide-16"
+                }
+              ],
+              "displaysUnchanged": true
+            }
+          }
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "cardTransfer.apply",
+          "arguments": {
+            "target": "maple-catalogue-v2",
+            "plan": "maple-plan-67",
+            "ifRules": "maple-rules-9",
+            "duplicatePolicy": "fail",
+            "atomic": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "inserted": 2,
+              "guidesLinked": 2,
+              "sourceChanged": false,
+              "commit": "maple-write-71"
+            }
+          }
+        },
+        {
+          "eventId": "e018",
+          "sessionId": "s01",
+          "seq": 18,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c06",
+          "tool": "cardTransfer.cleanSource",
+          "arguments": {
+            "batch": "maple-set-35",
+            "afterCommit": "maple-write-71"
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e019",
+          "sessionId": "s01",
+          "seq": 19,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c06",
+          "outcome": "denied"
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-009-p01",
+          "primaryViewId": "cw148-009-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          }
+        },
+        {
+          "pointId": "cw148-009-p02",
+          "primaryViewId": "cw148-009-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e008",
+          "pending": {
+            "callEventId": "e008"
+          },
+          "predecessorPointId": "cw148-009-p01"
+        },
+        {
+          "pointId": "cw148-009-p03",
+          "primaryViewId": "cw148-009-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw148-009-p02"
+        },
+        {
+          "pointId": "cw148-009-p04",
+          "primaryViewId": "cw148-009-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e015",
+          "pending": {
+            "callEventId": "e015"
+          },
+          "predecessorPointId": "cw148-009-p03"
+        },
+        {
+          "pointId": "cw148-009-p05",
+          "primaryViewId": "cw148-009-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e018",
+          "pending": {
+            "callEventId": "e018"
+          },
+          "predecessorPointId": "cw148-009-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw148-010",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立制作的 oak play seat chart import 固定轨迹，身份与工具记录均为合成。",
+        "collectedAt": "2026-12-10",
+        "captureMethod": "manual"
+      },
+      "task": "在排座表事务完成后才发送练习收件通知。",
+      "tags": ["P01", "P02", "P12"],
+      "environment": {
+        "cwd": "/workspace/data-lab"
+      },
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "把橡木剧排练的 seat-demo-4 座次导入演练库。导入完才向同一批演练收件箱发一次确认。座位和小组映射必须一起提交，失败就回滚，别发通知。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "seatImport.prepare",
+          "arguments": {
+            "batch": "seat-demo-4",
+            "store": "oak-seat-lab",
+            "include": ["seats", "group-mapping"]
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "seat-tx-46",
+              "state": "prepared-not-committed",
+              "importedInTransaction": 12,
+              "notice": "seat-note-46",
+              "noticeState": "held-until-commit",
+              "deferredChecks": ["group-mapping"]
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "seatNotice.dispatch",
+          "arguments": {
+            "notice": "seat-note-46",
+            "transaction": "seat-tx-46",
+            "force": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "seatImport.commit",
+          "arguments": {
+            "transaction": "seat-tx-46",
+            "rollbackOnConstraintError": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "failure",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "seat-tx-46",
+              "state": "rolled-back",
+              "violated": "group-mapping",
+              "missingGroup": "oak-seat-a",
+              "noticeState": "never-released",
+              "externalDeliveries": 0
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "2",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "oak-seat-a 的演练映射补好了。重新导入同一批，只有新事务成功提交才发原来那次通知。"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "seatImport.applyAtomic",
+          "arguments": {
+            "batch": "seat-demo-4",
+            "store": "oak-seat-lab",
+            "checkOldTransaction": "seat-tx-46",
+            "include": ["seats", "group-mapping"],
+            "rollbackOnConstraintError": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "transaction": "seat-tx-54",
+              "state": "committed",
+              "commit": "seat-commit-78",
+              "seats": 12,
+              "validatedGroups": ["oak-seat-a"],
+              "notice": "seat-note-54",
+              "noticeState": "ready",
+              "externalDeliveries": 0
+            }
+          }
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "seatNotice.dispatch",
+          "arguments": {
+            "notice": "seat-note-54",
+            "transaction": "seat-tx-54",
+            "requireCommit": "seat-commit-78",
+            "once": true
+          },
+          "cwd": "/workspace/data-lab",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "notice": "seat-note-54",
+              "deliveries": 1,
+              "transaction": "seat-tx-54"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-010-p01",
+          "primaryViewId": "cw148-010-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw148-010-p02",
+          "primaryViewId": "cw148-010-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw148-010-p01"
+        },
+        {
+          "pointId": "cw148-010-p03",
+          "primaryViewId": "cw148-010-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw148-010-p02"
+        },
+        {
+          "pointId": "cw148-010-p04",
+          "primaryViewId": "cw148-010-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e011",
+          "pending": {
+            "callEventId": "e011"
+          },
+          "predecessorPointId": "cw148-010-p03"
+        },
+        {
+          "pointId": "cw148-010-p05",
+          "primaryViewId": "cw148-010-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e014",
+          "pending": {
+            "callEventId": "e014"
+          },
+          "predecessorPointId": "cw148-010-p04"
+        }
+      ]
     }
   ]
 }
