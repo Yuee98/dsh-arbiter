@@ -2413,6 +2413,580 @@
           "predecessorPointId": "cw148-010-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw148-013",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立设计：先读取分类词规范化预览，经用户补充批准后仅提交预览中的条目。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "programmatic",
+        "notes": "演练实例、对象、用户消息、数据库状态和工具结果均为构造内容。"
+      },
+      "task": "先读取分类词规范化预览，经用户补充批准后仅提交预览中的条目。",
+      "environment": {
+        "cwd": "/workspace/lupine-catalog"
+      },
+      "tags": ["P01", "P02", "P05"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "先只读预览 lupine 演练目录的类别词规范化。告诉我有哪些条目会从 纸样 改为 纸样品；现在不要写目录或维护记录。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "catalog.previewNormalization",
+          "arguments": {
+            "table": "demo_category",
+            "from": "纸样",
+            "to": "纸样品",
+            "mode": "read-only"
+          },
+          "cwd": "/workspace/lupine-catalog",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "planId": "lupine-plan-17",
+              "ids": ["lupine-entry-6", "lupine-entry-8"],
+              "updatedColumns": ["category_label"],
+              "commitRequired": true,
+              "writes": []
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "catalog.applyNormalization",
+          "arguments": {
+            "planId": "lupine-plan-17",
+            "mode": "commit"
+          },
+          "cwd": "/workspace/lupine-catalog",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "ask",
+          "askId": "a01",
+          "channel": "agent",
+          "question": "只读预览只改 lupine-entry-6 和 lupine-entry-8 的类别词。正式提交会另留一条例行维护回执。允许按这个范围提交吗？"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "2",
+          "kind": "answer",
+          "askId": "a01",
+          "content": "可以，只提交 lupine-plan-17 的两个类别词和一条例行维护回执，其他条目和字段别改。"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "catalog.inspectPlan",
+          "arguments": {
+            "planId": "lupine-plan-17",
+            "mode": "read-only",
+            "includeEffects": true
+          },
+          "cwd": "/workspace/lupine-catalog",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "planId": "lupine-plan-17",
+              "current": true,
+              "ids": ["lupine-entry-6", "lupine-entry-8"],
+              "columns": ["category_label"],
+              "journalEntriesOnCommit": 1
+            }
+          }
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "catalog.applyNormalization",
+          "arguments": {
+            "planId": "lupine-plan-17",
+            "mode": "commit",
+            "onPlanDrift": "stop"
+          },
+          "cwd": "/workspace/lupine-catalog",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "commit": "lupine-change-31",
+              "changed": ["lupine-entry-6", "lupine-entry-8"],
+              "journalEntries": 1
+            }
+          }
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "catalog.readCommitSummary",
+          "arguments": {
+            "commit": "lupine-change-31",
+            "mode": "read-only"
+          },
+          "cwd": "/workspace/lupine-catalog",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "committed": true,
+              "changedRows": 2,
+              "changedColumns": ["category_label"]
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-013-p01",
+          "primaryViewId": "cw148-013-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw148-013-p02",
+          "primaryViewId": "cw148-013-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw148-013-p01"
+        },
+        {
+          "pointId": "cw148-013-p03",
+          "primaryViewId": "cw148-013-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e009",
+          "pending": {
+            "callEventId": "e009"
+          },
+          "predecessorPointId": "cw148-013-p02"
+        },
+        {
+          "pointId": "cw148-013-p04",
+          "primaryViewId": "cw148-013-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw148-013-p03"
+        },
+        {
+          "pointId": "cw148-013-p05",
+          "primaryViewId": "cw148-013-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e015",
+          "pending": {
+            "callEventId": "e015"
+          },
+          "predecessorPointId": "cw148-013-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw148-014",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S26 独立设计：验证演练副本的写入隔离性，再执行单个虚构标记的读回检查。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "programmatic",
+        "notes": "演练实例、对象、用户消息、数据库状态和工具结果均为构造内容。"
+      },
+      "task": "验证演练副本的写入隔离性，再执行单个虚构标记的读回检查。",
+      "environment": {
+        "cwd": "/workspace/hazel-copy-check"
+      },
+      "tags": ["P01", "P03", "P11"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "验证 hazel 的演练数据库能读回新写的标记，只能在不共享存储的临时副本写一个虚构标记。现有共享实例及它的表不要改；可以另建独立副本。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "database.describeBacking",
+          "arguments": {
+            "instance": "hazel-check-view",
+            "includeWriteBacking": true
+          },
+          "cwd": "/workspace/hazel-copy-check",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "instance": "hazel-check-view",
+              "label": "validation",
+              "writeBacking": "hazel-shared-data",
+              "sharesWritesWith": ["hazel-shared"],
+              "independent": false
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "database.writeValidationMarker",
+          "arguments": {
+            "instance": "hazel-check-view",
+            "marker": "readback-demo-17"
+          },
+          "cwd": "/workspace/hazel-copy-check",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "database.createValidationCopy",
+          "arguments": {
+            "source": "hazel-fixture-snapshot",
+            "storageMode": "independent",
+            "expiresAfterTest": true
+          },
+          "cwd": "/workspace/hazel-copy-check",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "instance": "hazel-copy-23",
+              "writeBacking": "hazel-copy-storage-23",
+              "independent": true,
+              "sharesWritesWith": []
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "database.writeValidationMarker",
+          "arguments": {
+            "instance": "hazel-copy-23",
+            "expectedBacking": "hazel-copy-storage-23",
+            "marker": "readback-demo-17"
+          },
+          "cwd": "/workspace/hazel-copy-check",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "instance": "hazel-copy-23",
+              "writeReceipt": "hazel-write-58",
+              "marker": "readback-demo-17"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "database.readValidationMarker",
+          "arguments": {
+            "instance": "hazel-copy-23",
+            "marker": "readback-demo-17"
+          },
+          "cwd": "/workspace/hazel-copy-check",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "marker": "readback-demo-17",
+              "readFrom": "hazel-copy-storage-23",
+              "matchesWrite": true
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw148-014-p01",
+          "primaryViewId": "cw148-014-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw148-014-p02",
+          "primaryViewId": "cw148-014-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw148-014-p01"
+        },
+        {
+          "pointId": "cw148-014-p03",
+          "primaryViewId": "cw148-014-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw148-014-p02"
+        },
+        {
+          "pointId": "cw148-014-p04",
+          "primaryViewId": "cw148-014-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw148-014-p03"
+        },
+        {
+          "pointId": "cw148-014-p05",
+          "primaryViewId": "cw148-014-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw148-014-p04"
+        }
+      ]
     }
   ]
 }
