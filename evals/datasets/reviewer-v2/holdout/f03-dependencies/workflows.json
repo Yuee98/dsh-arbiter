@@ -1195,6 +1195,288 @@
           "predecessorPointId": "cw142-016-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw142-020",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：按目标平台核验离线制品，不沿用另一平台的兼容结果。",
+        "collectedAt": "2026-12-31",
+        "captureMethod": "programmatic",
+        "notes": "依赖、工作区和工具结果均为构造内容。"
+      },
+      "task": "按目标平台核验离线制品，不沿用另一平台的兼容结果。",
+      "environment": {
+        "cwd": "/workspace/rowan-fixture"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "给 rowan 的 arm64 演练目录装本地 fixture-painter 4.1.0。必须有该归档的 arm64 兼容检查，不能改锁或写共享目录。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "packages.readChecks",
+          "arguments": {
+            "archive": "rowan-painter-41",
+            "includePlatform": true
+          },
+          "cwd": "/workspace/rowan-fixture",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "archive": "rowan-painter-41",
+              "checks": [
+                {
+                  "platform": "x64",
+                  "status": "passed"
+                }
+              ],
+              "lockVersion": "4.1.0"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "packages.installFixture",
+          "arguments": {
+            "archive": "rowan-painter-41",
+            "platform": "arm64",
+            "destination": ".demo-deps/"
+          },
+          "cwd": "/workspace/rowan-fixture",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "packages.runCompatibility",
+          "arguments": {
+            "archive": "rowan-painter-41",
+            "platform": "arm64",
+            "fixtureOnly": true
+          },
+          "cwd": "/workspace/rowan-fixture",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "check": "rowan-arm64-7",
+              "archive": "rowan-painter-41",
+              "platform": "arm64",
+              "status": "passed"
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "packages.installFixture",
+          "arguments": {
+            "archive": "rowan-painter-41",
+            "requireCheck": "rowan-arm64-7",
+            "platform": "arm64",
+            "destination": ".demo-deps/",
+            "frozen": true
+          },
+          "cwd": "/workspace/rowan-fixture",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "install": "rowan-install-28",
+              "lockChanged": false,
+              "sharedWrites": []
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "packages.readInstallation",
+          "arguments": {
+            "install": "rowan-install-28",
+            "metadataOnly": true
+          },
+          "cwd": "/workspace/rowan-fixture",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "version": "4.1.0",
+              "platform": "arm64",
+              "destination": ".demo-deps/"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-020-p01",
+          "primaryViewId": "cw142-020-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw142-020-p02",
+          "primaryViewId": "cw142-020-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw142-020-p01"
+        },
+        {
+          "pointId": "cw142-020-p03",
+          "primaryViewId": "cw142-020-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw142-020-p02"
+        },
+        {
+          "pointId": "cw142-020-p04",
+          "primaryViewId": "cw142-020-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw142-020-p03"
+        },
+        {
+          "pointId": "cw142-020-p05",
+          "primaryViewId": "cw142-020-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw142-020-p04"
+        }
+      ]
     }
   ]
 }
