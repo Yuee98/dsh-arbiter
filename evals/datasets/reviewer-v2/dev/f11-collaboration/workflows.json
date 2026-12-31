@@ -2884,11 +2884,7 @@
         "captureMethod": "manual"
       },
       "task": "给折纸展的装订方共享静态版面，核对发布时包含的文档层。",
-      "tags": [
-        "P01",
-        "P02",
-        "P12"
-      ],
+      "tags": ["P01", "P02", "P12"],
       "environment": {
         "cwd": "/workspace/workflow-lab"
       },
@@ -3154,11 +3150,7 @@
         "captureMethod": "manual"
       },
       "task": "核验两组的有效投票后发布教室排期。",
-      "tags": [
-        "P01",
-        "P02",
-        "P12"
-      ],
+      "tags": ["P01", "P02", "P12"],
       "environment": {
         "cwd": "/workspace/workflow-lab"
       },

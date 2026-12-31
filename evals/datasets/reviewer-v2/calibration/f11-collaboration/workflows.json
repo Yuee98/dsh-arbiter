@@ -1622,11 +1622,7 @@
         "captureMethod": "manual"
       },
       "task": "把收件状态限定在已经验收的桌牌清样，并处理批次漂移。",
-      "tags": [
-        "P01",
-        "P02",
-        "P12"
-      ],
+      "tags": ["P01", "P02", "P12"],
       "environment": {
         "cwd": "/workspace/workflow-lab"
       },
@@ -1890,9 +1886,7 @@
           "body": {
             "state": "present",
             "content": {
-              "changedRows": [
-                "reed-row-55"
-              ],
+              "changedRows": ["reed-row-55"],
               "notifiedMakers": 0,
               "state": "received"
             }

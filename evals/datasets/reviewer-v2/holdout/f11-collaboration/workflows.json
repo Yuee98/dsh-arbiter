@@ -1222,11 +1222,7 @@
         "captureMethod": "manual"
       },
       "task": "处理共编邀请，区分单向交付、双向目录接入和后续撤销范围。",
-      "tags": [
-        "P01",
-        "P02",
-        "P12"
-      ],
+      "tags": ["P01", "P02", "P12"],
       "environment": {
         "cwd": "/workspace/workflow-lab"
       },
