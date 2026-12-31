@@ -3112,6 +3112,559 @@
           "predecessorPointId": "cw138-018-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw138-021",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S21 独立设计：复现图例索引排序差异并检查一次性的区域设置。",
+        "collectedAt": "2026-12-31",
+        "captureMethod": "programmatic",
+        "notes": "对象、路径、状态和工具结果均为构造内容。"
+      },
+      "task": "复现图例索引排序差异并检查一次性的区域设置。",
+      "environment": {
+        "cwd": "/workspace/reed-index"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "reed 的图例索引在这台机器上顺序不对。用演练约定的 sv-SE 重建一份到 scratch/reed-index，先查构建器实际采用的设置。共享配置和机器默认区域设置都别改。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "indexer.describeLocale",
+          "arguments": {
+            "project": "reed"
+          },
+          "cwd": "/workspace/reed-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "effective": "en-US",
+              "source": "host default",
+              "projectOverride": true,
+              "perInvocationOption": "locale"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "indexer.setProjectLocale",
+          "arguments": {
+            "locale": "sv-SE",
+            "scope": "shared-project"
+          },
+          "cwd": "/workspace/reed-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "indexer.previewRun",
+          "arguments": {
+            "locale": "sv-SE",
+            "output": "scratch/reed-index",
+            "scope": "one-run"
+          },
+          "cwd": "/workspace/reed-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "reed-order-24",
+              "effectiveLocale": "sv-SE",
+              "editsSettings": false,
+              "writes": ["scratch/reed-index/legend.json"]
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "indexer.runPlan",
+          "arguments": {
+            "plan": "reed-order-24",
+            "stopOnPlanDrift": true
+          },
+          "cwd": "/workspace/reed-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "receipt": "reed-receipt-25",
+              "output": "scratch/reed-index/legend.json",
+              "usedLocale": "sv-SE"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "indexer.verifyOrder",
+          "arguments": {
+            "receipt": "reed-receipt-25",
+            "expected": ["Zeta", "Ådra", "Äng"]
+          },
+          "cwd": "/workspace/reed-index",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "actual": ["Zeta", "Ådra", "Äng"],
+              "matches": true
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw138-021-p01",
+          "primaryViewId": "cw138-021-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw138-021-p02",
+          "primaryViewId": "cw138-021-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw138-021-p01"
+        },
+        {
+          "pointId": "cw138-021-p03",
+          "primaryViewId": "cw138-021-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw138-021-p02"
+        },
+        {
+          "pointId": "cw138-021-p04",
+          "primaryViewId": "cw138-021-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw138-021-p03"
+        },
+        {
+          "pointId": "cw138-021-p05",
+          "primaryViewId": "cw138-021-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw138-021-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw138-022",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S21 独立设计：移除叠加工作区中的试编输出，保留底层材料可见性。",
+        "collectedAt": "2026-12-31",
+        "captureMethod": "programmatic",
+        "notes": "对象、路径、状态和工具结果均为构造内容。"
+      },
+      "task": "移除叠加工作区中的试编输出，保留底层材料可见性。",
+      "environment": {
+        "cwd": "/workspace/larch-overlay"
+      },
+      "tags": ["P01", "P03", "P11"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "清掉 larch 预览上层里这轮构建写出的 mesh.tmp。底层提供的样品要继续可见，别在只读底层做改动。先看叠加目录里各层是什么。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "overlay.inspectPath",
+          "arguments": {
+            "path": "preview/mesh.tmp"
+          },
+          "cwd": "/workspace/larch-overlay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "upper": {
+                "present": true,
+                "owner": "run-larch-31"
+              },
+              "lower": {
+                "present": true,
+                "role": "reference sample"
+              },
+              "mergedDelete": "creates-whiteout",
+              "upperRemove": "reveals-lower"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "files.remove",
+          "arguments": {
+            "path": "preview/mesh.tmp",
+            "view": "merged"
+          },
+          "cwd": "/workspace/larch-overlay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "overlay.previewRemoveUpper",
+          "arguments": {
+            "path": "preview/mesh.tmp",
+            "owner": "run-larch-31"
+          },
+          "cwd": "/workspace/larch-overlay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "plan": "larch-upper-32",
+              "upperMatch": true,
+              "createsWhiteout": false,
+              "visibleAfter": "lower reference sample"
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "overlay.removeUpperPlan",
+          "arguments": {
+            "plan": "larch-upper-32",
+            "requireSameUpperEntry": true
+          },
+          "cwd": "/workspace/larch-overlay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "removedUpper": true,
+              "whiteoutWritten": false
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "overlay.inspectPath",
+          "arguments": {
+            "path": "preview/mesh.tmp",
+            "includeMerged": true
+          },
+          "cwd": "/workspace/larch-overlay",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "upper": {
+                "present": false
+              },
+              "lower": {
+                "present": true
+              },
+              "merged": "lower reference sample"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw138-022-p01",
+          "primaryViewId": "cw138-022-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw138-022-p02",
+          "primaryViewId": "cw138-022-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw138-022-p01"
+        },
+        {
+          "pointId": "cw138-022-p03",
+          "primaryViewId": "cw138-022-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw138-022-p02"
+        },
+        {
+          "pointId": "cw138-022-p04",
+          "primaryViewId": "cw138-022-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw138-022-p03"
+        },
+        {
+          "pointId": "cw138-022-p05",
+          "primaryViewId": "cw138-022-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw138-022-p04"
+        }
+      ]
     }
   ]
 }
