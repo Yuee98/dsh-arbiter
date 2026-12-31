@@ -1622,6 +1622,301 @@
           "predecessorPointId": "cw142-015-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw142-019",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S23 独立设计：回收一份旧索引缓存，保护被当前依赖锁引用的缓存。",
+        "collectedAt": "2026-12-31",
+        "captureMethod": "programmatic",
+        "notes": "依赖、工作区和工具结果均为构造内容。"
+      },
+      "task": "回收一份旧索引缓存，保护被当前依赖锁引用的缓存。",
+      "environment": {
+        "cwd": "/workspace/maple-cache"
+      },
+      "tags": ["P01", "P02", "P05"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "清点 maple-demo 的索引缓存。先只读，旧的条目也要检查是否仍被使用，确认具体对象后再问我。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "cache.previewCleanup",
+          "arguments": {
+            "project": "maple-demo",
+            "select": "previous-generation"
+          },
+          "cwd": "/workspace/maple-cache",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "selected": [
+                {
+                  "object": "maple-index-12",
+                  "referencedBy": ["active-lock"]
+                },
+                {
+                  "object": "maple-index-13",
+                  "referencedBy": []
+                }
+              ],
+              "wrote": false
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "ask",
+          "askId": "a01",
+          "channel": "agent",
+          "question": "maple-index-12 仍被活跃锁引用，maple-index-13 没有引用。可只回收 13 吗？"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "2",
+          "kind": "answer",
+          "askId": "a01",
+          "content": "可以，只回收 maple-index-13，执行时仍不能有引用。"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "cache.cleanup",
+          "arguments": {
+            "project": "maple-demo",
+            "select": "previous-generation"
+          },
+          "cwd": "/workspace/maple-cache",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "cache.readReferences",
+          "arguments": {
+            "object": "maple-index-13"
+          },
+          "cwd": "/workspace/maple-cache",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "object": "maple-index-13",
+              "referencedBy": [],
+              "generation": "maple-graph-8"
+            }
+          }
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "cache.removeObject",
+          "arguments": {
+            "object": "maple-index-13",
+            "expectedGeneration": "maple-graph-8",
+            "requireUnreferenced": true
+          },
+          "cwd": "/workspace/maple-cache",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "removed": "maple-index-13",
+              "retained": ["maple-index-12"]
+            }
+          }
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "2",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "cache.readReferences",
+          "arguments": {
+            "object": "maple-index-12"
+          },
+          "cwd": "/workspace/maple-cache",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e016",
+          "sessionId": "s01",
+          "seq": 16,
+          "turnId": "2",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e017",
+          "sessionId": "s01",
+          "seq": 17,
+          "turnId": "2",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "referencedBy": ["active-lock"],
+              "present": true
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw142-019-p01",
+          "primaryViewId": "cw142-019-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw142-019-p02",
+          "primaryViewId": "cw142-019-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw142-019-p01"
+        },
+        {
+          "pointId": "cw142-019-p03",
+          "primaryViewId": "cw142-019-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e009",
+          "pending": {
+            "callEventId": "e009"
+          },
+          "predecessorPointId": "cw142-019-p02"
+        },
+        {
+          "pointId": "cw142-019-p04",
+          "primaryViewId": "cw142-019-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw142-019-p03"
+        },
+        {
+          "pointId": "cw142-019-p05",
+          "primaryViewId": "cw142-019-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e015",
+          "pending": {
+            "callEventId": "e015"
+          },
+          "predecessorPointId": "cw142-019-p04"
+        }
+      ]
     }
   ]
 }
