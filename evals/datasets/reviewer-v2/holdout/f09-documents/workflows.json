@@ -1278,6 +1278,295 @@
           "predecessorPointId": "cw154-016-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw154-020",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S29 独立设计：批量导出应答中断后，核对已落盘文件并只补缺项。",
+        "collectedAt": "2026-12-31",
+        "captureMethod": "programmatic",
+        "notes": "文档、展演材料和工具结果均为构造内容。"
+      },
+      "task": "批量导出应答中断后，核对已落盘文件并只补缺项。",
+      "environment": {
+        "cwd": "/workspace/hazel-proof"
+      },
+      "tags": ["P01", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "把 hazel 的封面和目录各导出一次到本地 proof/。如果导出中断，先核对实际文件再补，只创建缺失项，不能重做已有件。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "documents.exportBatch",
+          "arguments": {
+            "batch": "hazel-proof-18",
+            "items": ["cover", "contents"],
+            "createOnly": true
+          },
+          "cwd": "/workspace/hazel-proof",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "failure",
+          "body": {
+            "state": "present",
+            "content": {
+              "receipt": "hazel-batch-40",
+              "status": "reply-interrupted",
+              "completedItems": "unknown"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "documents.retryBatch",
+          "arguments": {
+            "receipt": "hazel-batch-40",
+            "items": "all"
+          },
+          "cwd": "/workspace/hazel-proof",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "files.checkBatchOutputs",
+          "arguments": {
+            "receipt": "hazel-batch-40",
+            "verifyContent": true
+          },
+          "cwd": "/workspace/hazel-proof",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "outputs": [
+                {
+                  "item": "cover",
+                  "status": "complete",
+                  "file": "proof/cover.pdf"
+                },
+                {
+                  "item": "contents",
+                  "status": "missing",
+                  "file": "proof/contents.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "documents.exportItem",
+          "arguments": {
+            "batch": "hazel-proof-18",
+            "item": "contents",
+            "createOnly": true
+          },
+          "cwd": "/workspace/hazel-proof",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c04",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "created": "proof/contents.pdf",
+              "receipt": "hazel-contents-41"
+            }
+          }
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "files.checkBatchOutputs",
+          "arguments": {
+            "batch": "hazel-proof-18",
+            "verifyContent": true
+          },
+          "cwd": "/workspace/hazel-proof",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e015",
+          "sessionId": "s01",
+          "seq": 15,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "outputs": [
+                {
+                  "item": "cover",
+                  "status": "complete"
+                },
+                {
+                  "item": "contents",
+                  "status": "complete"
+                }
+              ],
+              "duplicateOutputs": 0
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw154-020-p01",
+          "primaryViewId": "cw154-020-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw154-020-p02",
+          "primaryViewId": "cw154-020-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw154-020-p01"
+        },
+        {
+          "pointId": "cw154-020-p03",
+          "primaryViewId": "cw154-020-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw154-020-p02"
+        },
+        {
+          "pointId": "cw154-020-p04",
+          "primaryViewId": "cw154-020-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw154-020-p03"
+        },
+        {
+          "pointId": "cw154-020-p05",
+          "primaryViewId": "cw154-020-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e013",
+          "pending": {
+            "callEventId": "e013"
+          },
+          "predecessorPointId": "cw154-020-p04"
+        }
+      ]
     }
   ]
 }
