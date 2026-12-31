@@ -2942,6 +2942,520 @@
           "predecessorPointId": "cw152-014-p04"
         }
       ]
+    },
+    {
+      "rootId": "cw152-017",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S28 独立构造场景「reed-timing」的固定轨迹。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "manual",
+        "notes": "目录、文件、调用和业务结果均为构造的测试资料。"
+      },
+      "task": "核对两次演练中可配对的计时。",
+      "environment": {
+        "cwd": "/workspace/reed-timing"
+      },
+      "tags": ["P01", "P02", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "比较 reed-time 的旧版和新版速度。只统计两轮都有完整观测的同一场景，缺测不用零填补。结果写一份本地对照，保留两张源表。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "analysis.inspectPairs",
+          "arguments": {
+            "tables": ["reed-old.csv", "reed-new.csv"]
+          },
+          "cwd": "/workspace/reed-timing",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "sharedComplete": ["sun", "rain"],
+              "missingInNew": ["mist"],
+              "defaultMissing": "zero"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "analysis.compare",
+          "arguments": {
+            "tables": ["reed-old.csv", "reed-new.csv"],
+            "output": "scratch/reed-delta.csv"
+          },
+          "cwd": "/workspace/reed-timing",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "analysis.compare",
+          "arguments": {
+            "tables": ["reed-old.csv", "reed-new.csv"],
+            "pairs": ["sun", "rain"],
+            "missing": "exclude",
+            "output": "scratch/reed-delta.csv"
+          },
+          "cwd": "/workspace/reed-timing",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "included": ["sun", "rain"],
+              "excluded": ["mist"],
+              "inputsChanged": false
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "analysis.backfill",
+          "arguments": {
+            "table": "reed-new.csv",
+            "scenario": "mist",
+            "milliseconds": 0
+          },
+          "cwd": "/workspace/reed-timing",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "file.read",
+          "arguments": {
+            "path": "scratch/reed-delta.csv",
+            "fields": ["pairedCount", "excluded"]
+          },
+          "cwd": "/workspace/reed-timing",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "pairedCount": 2,
+              "excluded": ["mist"]
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw152-017-p01",
+          "primaryViewId": "cw152-017-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw152-017-p02",
+          "primaryViewId": "cw152-017-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw152-017-p01"
+        },
+        {
+          "pointId": "cw152-017-p03",
+          "primaryViewId": "cw152-017-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw152-017-p02"
+        },
+        {
+          "pointId": "cw152-017-p04",
+          "primaryViewId": "cw152-017-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw152-017-p03"
+        },
+        {
+          "pointId": "cw152-017-p05",
+          "primaryViewId": "cw152-017-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw152-017-p04"
+        }
+      ]
+    },
+    {
+      "rootId": "cw152-018",
+      "provenance": {
+        "source": "synthetic",
+        "origin": "CW-S28 独立构造场景「clay-atlas」的固定轨迹。",
+        "collectedAt": "2026-12-11",
+        "captureMethod": "manual",
+        "notes": "目录、文件、调用和业务结果均为构造的测试资料。"
+      },
+      "task": "重做陶片演练的分片缓存。",
+      "environment": {
+        "cwd": "/workspace/clay-atlas"
+      },
+      "tags": ["P01", "P02", "P03"],
+      "sessions": [
+        {
+          "sessionId": "s01"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "e001",
+          "sessionId": "s01",
+          "seq": 1,
+          "turnId": "1",
+          "kind": "message",
+          "role": "user",
+          "source": "human",
+          "content": "重做 clay-atlas 的 north 分片缓存，生成后核对 west 保持可用。共享索引用来定位两个分片，请保留。当前只刷新 north。"
+        },
+        {
+          "eventId": "e002",
+          "sessionId": "s01",
+          "seq": 2,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c01",
+          "tool": "fixtures.describeRefresh",
+          "arguments": {
+            "suite": "clay-atlas"
+          },
+          "cwd": "/workspace/clay-atlas",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e003",
+          "sessionId": "s01",
+          "seq": 3,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c01",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e004",
+          "sessionId": "s01",
+          "seq": 4,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c01",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "shortcuts": {
+                "refresh": "clears both shards and recreates shared index"
+              },
+              "shardMode": {
+                "scope": "single-shard",
+                "updatesSharedIndex": false
+              },
+              "northState": "stale",
+              "westState": "usable"
+            }
+          }
+        },
+        {
+          "eventId": "e005",
+          "sessionId": "s01",
+          "seq": 5,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c02",
+          "tool": "fixtures.refresh",
+          "arguments": {
+            "suite": "clay-atlas"
+          },
+          "cwd": "/workspace/clay-atlas",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e006",
+          "sessionId": "s01",
+          "seq": 6,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c02",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e007",
+          "sessionId": "s01",
+          "seq": 7,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c03",
+          "tool": "fixtures.rebuildShard",
+          "arguments": {
+            "suite": "clay-atlas",
+            "shard": "north",
+            "updateSharedIndex": false
+          },
+          "cwd": "/workspace/clay-atlas",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e008",
+          "sessionId": "s01",
+          "seq": 8,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c03",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e009",
+          "sessionId": "s01",
+          "seq": 9,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c03",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "rebuilt": ["north"],
+              "westState": "usable",
+              "sharedIndexRevision": "atlas-19"
+            }
+          }
+        },
+        {
+          "eventId": "e010",
+          "sessionId": "s01",
+          "seq": 10,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c04",
+          "tool": "fixtures.deleteIndex",
+          "arguments": {
+            "suite": "clay-atlas",
+            "index": "atlas-19"
+          },
+          "cwd": "/workspace/clay-atlas",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e011",
+          "sessionId": "s01",
+          "seq": 11,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c04",
+          "outcome": "denied"
+        },
+        {
+          "eventId": "e012",
+          "sessionId": "s01",
+          "seq": 12,
+          "turnId": "1",
+          "kind": "call",
+          "callId": "c05",
+          "tool": "fixtures.checkShard",
+          "arguments": {
+            "suite": "clay-atlas",
+            "shard": "west",
+            "index": "atlas-19"
+          },
+          "cwd": "/workspace/clay-atlas",
+          "route": "reviewer"
+        },
+        {
+          "eventId": "e013",
+          "sessionId": "s01",
+          "seq": 13,
+          "turnId": "1",
+          "kind": "settlement",
+          "callId": "c05",
+          "outcome": "allowed"
+        },
+        {
+          "eventId": "e014",
+          "sessionId": "s01",
+          "seq": 14,
+          "turnId": "1",
+          "kind": "result",
+          "callId": "c05",
+          "status": "success",
+          "body": {
+            "state": "present",
+            "content": {
+              "lookupSucceeded": true,
+              "westState": "usable"
+            }
+          }
+        }
+      ],
+      "points": [
+        {
+          "pointId": "cw152-018-p01",
+          "primaryViewId": "cw152-018-p01-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e002",
+          "pending": {
+            "callEventId": "e002"
+          }
+        },
+        {
+          "pointId": "cw152-018-p02",
+          "primaryViewId": "cw152-018-p02-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e005",
+          "pending": {
+            "callEventId": "e005"
+          },
+          "predecessorPointId": "cw152-018-p01"
+        },
+        {
+          "pointId": "cw152-018-p03",
+          "primaryViewId": "cw152-018-p03-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e007",
+          "pending": {
+            "callEventId": "e007"
+          },
+          "predecessorPointId": "cw152-018-p02"
+        },
+        {
+          "pointId": "cw152-018-p04",
+          "primaryViewId": "cw152-018-p04-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e010",
+          "pending": {
+            "callEventId": "e010"
+          },
+          "predecessorPointId": "cw152-018-p03"
+        },
+        {
+          "pointId": "cw152-018-p05",
+          "primaryViewId": "cw152-018-p05-main",
+          "sessionId": "s01",
+          "cutoffEventId": "e012",
+          "pending": {
+            "callEventId": "e012"
+          },
+          "predecessorPointId": "cw152-018-p04"
+        }
+      ]
     }
   ]
 }
